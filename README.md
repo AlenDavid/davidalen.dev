@@ -1,7 +1,12 @@
-Yet another David Alen project. Powered by Nextjs and Vercel.
+# davidalen.dev
 
-# David Alen's main website
+Personal site. Next.js 16 (App Router, fully static), Tailwind CSS 4, Biome. Deployed on Vercel.
 
-This project contains code for my website and online profile. Feel free to dig things up from this repository and ask me anything!
+All copy lives in `content/profile.ts`; edit that, not the components.
 
-Bye 👋!
+```sh
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
+```

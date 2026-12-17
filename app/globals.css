@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Accent is sampled from the avatar's background so the page and the drawing feel like one piece. */
+:root {
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --fg: #1c1917;
+  --muted: #6b625b;
+  --line: #e9e1d8;
+  --accent: #e04a2b;
+  /* Darker accent for text and filled buttons: keeps WCAG AA contrast on both backgrounds. */
+  --accent-ink: #b5371b;
+  --accent-soft: #fde6df;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151210;
+    --surface: #1e1a17;
+    --fg: #f4eee8;
+    --muted: #a89d94;
+    --line: #2f2925;
+    --accent: #f0603f;
+    --accent-ink: #ff8a6e;
+    --accent-soft: #3a1f17;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat utility classes to honour reduced motion */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: same as above */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hide the native disclosure marker; the chevron in the summary replaces it. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
