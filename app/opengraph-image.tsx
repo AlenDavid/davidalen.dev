@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
           {`${profile.role} @ ${profile.company}`}
         </div>
         <div style={{ fontSize: 30, color: "#6b625b", marginTop: 28 }}>
-          Go · Kubernetes · Systems design · Mentoring
+          {"<50 ms credit decisions · +20% sales lift"}
         </div>
       </div>
     </div>,

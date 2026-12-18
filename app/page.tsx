@@ -39,6 +39,7 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: profile.url,
+  description: profile.tagline,
   image: `${profile.url}/opengraph-image`,
   jobTitle: profile.role,
   worksFor: { "@type": "Organization", name: profile.company },
