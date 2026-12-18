@@ -29,7 +29,7 @@ export const highlights = [
   {
     value: "750 → 0",
     label:
-      "vulnerabilities across 27 services, closed in one day with 50+ AI agents",
+      "vulnerabilities across 27 services, closed in one day with 50+ AI agents and no downtime",
   },
   {
     value: "−75%",
@@ -95,7 +95,7 @@ export const experience: Job[] = [
     points: [
       "Built a lead-processing engine that decides credit eligibility within 50 ms on a measured 99.99% SLO, handling 300k+ audited operations a day.",
       "Delivered WhatsApp and push re-engagement for leads who abandoned the journey at any step, driven by the last events they generated; analysis showed a 20% sales lift.",
-      "Closed 750+ security vulnerabilities across 27 services in a single day by orchestrating 50+ AI agents.",
+      "Closed 750+ security vulnerabilities across 27 services in a single day by orchestrating 50+ AI agents, with no downtime.",
       "Built a dynamic rate-limiting system so external partners get a smoother, fairer experience.",
       "Supported the migration from AWS Lambdas in the US to EKS in Brazil, cutting measured latency by 75%.",
       "Pushing service availability to 99.9% and response times down.",
