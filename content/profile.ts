@@ -9,7 +9,7 @@ export const profile = {
     "I build systems that decide fast and sell more: credit eligibility in under 50 ms (measured) at 10M+ operations an hour, and re-engagement with analysis showing a 20% sales lift. Mostly Go, on Kubernetes, with a soft spot for mentoring.",
   url: "https://davidalen.dev",
   links: {
-    email: "mailto:davidalen51@gmail.com",
+    email: "mailto:me@davidalen.dev",
     github: "https://github.com/AlenDavid",
     linkedin: "https://www.linkedin.com/in/david-alen",
     calendly: "https://calendly.com/davidalen",
