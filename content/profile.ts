@@ -26,7 +26,11 @@ export const highlights = [
     value: "<50 ms",
     label: "credit decisions, at 10M+ audited ops per hour",
   },
-  { value: "160 → 0", label: "security vulnerabilities across 27 services" },
+  {
+    value: "750 → 0",
+    label:
+      "vulnerabilities across 27 services, closed in one day with 50+ AI agents",
+  },
   { value: "−75%", label: "latency after moving Lambdas to EKS in Brazil" },
 ];
 
@@ -88,7 +92,7 @@ export const experience: Job[] = [
     points: [
       "Built a lead-processing engine that decides credit eligibility in under 50 ms, handling 10M+ audited operations per hour.",
       "Delivered WhatsApp and push re-engagement for leads who abandoned the journey at any step, driven by the last events they generated — a 20% lift in sales.",
-      "Cut security vulnerabilities across 27 services from 160+ to zero.",
+      "Closed 750+ security vulnerabilities across 27 services in a single day by orchestrating 50+ AI agents.",
       "Built a dynamic rate-limiting system so external partners get a smoother, fairer experience.",
       "Supported the migration from AWS Lambdas in the US to EKS in Brazil, reducing latency by 75%.",
       "Pushing service availability to 99.9% and response times down.",
