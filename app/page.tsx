@@ -17,6 +17,8 @@ import {
   highlights,
   profile,
   skills,
+  toolOutlook,
+  toolStories,
 } from "@/content/profile";
 import avatar from "@/public/avatar.jpeg";
 
@@ -345,6 +347,40 @@ function Experience() {
 function Skills() {
   return (
     <Section id="skills" eyebrow="Toolbox" title="Things I work with">
+      <div className="grid gap-4 md:grid-cols-2">
+        {toolStories.map((t) => (
+          <article
+            key={t.tool}
+            className="glow-card flex flex-col rounded-2xl border border-line p-6"
+          >
+            <p className="font-mono text-xs tracking-widest text-accent-ink uppercase">
+              {t.tool}
+            </p>
+            <h3 className="mt-2 font-display text-xl font-semibold text-balance">
+              “{t.take}”
+            </h3>
+            <dl className="mt-4 space-y-4 leading-relaxed">
+              <div>
+                <dt className="text-sm font-medium text-muted">How I see it</dt>
+                <dd className="mt-1 text-pretty">{t.view}</dd>
+              </div>
+              <div>
+                <dt className="text-sm font-medium text-muted">In practice</dt>
+                <dd className="mt-1 text-pretty">{t.practice}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p className="mt-6 rounded-2xl border border-dashed border-line p-5 text-muted">
+        🔮 <span className="font-medium text-fg">Next up:</span>{" "}
+        {toolOutlook.next}.{" "}
+        <span className="font-medium text-fg">Taking a break from:</span>{" "}
+        {toolOutlook.breakFrom} 😅
+      </p>
+      <h3 className="mt-14 mb-6 font-display text-2xl font-bold tracking-tight">
+        The full kit
+      </h3>
       <div className="grid gap-4 sm:grid-cols-2">
         {skills.map((s) => (
           <div

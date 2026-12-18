@@ -59,13 +59,26 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Infrastructure",
-    items: ["Kubernetes", "AWS", "EKS", "Docker", "Terraform", "Azure"],
+    items: [
+      "Kubernetes",
+      "AWS",
+      "EKS",
+      "KEDA",
+      "ArgoCD",
+      "SNS + SQS",
+      "EventBridge",
+      "Datadog",
+      "Docker",
+      "Terraform",
+      "Azure",
+    ],
   },
   { group: "Frontend", items: ["React", "Vue", "Angular", "Ionic"] },
   {
     group: "Practices",
     items: [
       "Systems design",
+      "Event-driven architecture",
       "AI-assisted development",
       "Observability",
       "Testing",
@@ -73,6 +86,64 @@ export const skills: { group: string; items: string[] }[] = [
     ],
   },
 ];
+
+// From an interview about how David thinks about and applies each tool; edited for flow, not meaning.
+export type ToolStory = {
+  tool: string;
+  take: string;
+  view: string;
+  practice: string;
+};
+
+export const toolStories: ToolStory[] = [
+  {
+    tool: "Go",
+    take: "My default language, for pretty much everything.",
+    view: "Simple to write and quick to change, for me and for AI agents alike, with one of the best standard libraries around. It compiles to a single static binary that runs in a scratch container, which makes it secure by default.",
+    practice:
+      "In 2025, a client moved all of its queue workers to lightweight Go consumers: a monorepo with 60+ binaries. Go's tooling told us exactly which containers each change touched, so we built and shipped only those. Images stayed under 10 MB, and a commit went from main to production in under five minutes.",
+  },
+  {
+    tool: "Kubernetes",
+    take: "An operating system for services.",
+    view: "Probably the most important infrastructure software released before today's AI models. (Also written in Go.)",
+    practice:
+      "At Neon, a months-long group effort turned hundreds of Lambdas into a handful of pods on EKS. We used far less compute, got a smaller AWS bill, and cut measured latency by 75%.",
+  },
+  {
+    tool: "AWS",
+    take: "What AWS really sells is availability.",
+    view: "Every piece of infrastructure I've seen teams run themselves eventually cost them downtime and a worse user experience. Managed services hand that problem back to the people whose job it is.",
+    practice:
+      "I've moved medium-to-large Kafka clusters to SNS + SQS. The recurring incidents disappeared, and the skilled engineers it took to keep Kafka healthy went back to product work. On EKS, KEDA scales workers to zero when queues are empty, and IRSA plus Secrets Manager map AWS permissions cleanly onto Kubernetes.",
+  },
+  {
+    tool: "AI-assisted development",
+    take: "A fleet I steer, not a magic box.",
+    view: "It's an interactive tool. It pays off most when I give it a clear goal and the shape of the steps to get there.",
+    practice:
+      "For the 750 vulnerabilities, I pulled every Dependabot alert with the GitHub CLI, wrote down what a test plan had to look like, and handed the job to one orchestrating agent. It spawned 50+ agents, one per project with a narrow context, so each could fix its piece quickly and well. Done in a day, with no downtime.",
+  },
+  {
+    tool: "Observability",
+    take: "I sleep well when the alerts are green.",
+    view: "Every project ships with it from day one. I only get a good night's sleep when every Datadog alert says OK.",
+    practice:
+      "At Invitation Homes, we got the engineers in a room to agree on what each log should say, then indexed what mattered, which gave us a live read on the health of the operation. At Neon, a 99.99% SLO changes how you ship: watch the environment for a few minutes before deploying, keep a rollback button ready, and press it the moment a signal turns. ArgoCD makes that smooth.",
+  },
+  {
+    tool: "Systems design",
+    take: "First question: what value does this deliver to customers?",
+    view: "If a change brings no meaningful value to customers, it isn't up for discussion.",
+    practice:
+      "The re-engagement flow at Neon is event-driven on purpose. Every event records what happened and when, which feeds the company's KPIs for free. EventBridge Scheduler lets us reach a customer at a precise moment in the future, well past the 15-minute ceiling on SQS delays. Event-driven may just be my favorite architecture, but that's another conversation.",
+  },
+];
+
+export const toolOutlook = {
+  next: "a product built on RAG or Neo4j",
+  breakFrom: "Python",
+};
 
 export type Job = {
   company: string;
