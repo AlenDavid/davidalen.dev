@@ -103,6 +103,16 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Cards that should stand out: same orange/amber/pink glows as the page, concentrated in the corners. */
+.glow-card {
+  background:
+    radial-gradient(28rem 16rem at 0% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(24rem 14rem at 100% 100%, var(--glow-3), transparent 70%),
+    radial-gradient(20rem 12rem at 100% 0%, var(--glow-2), transparent 70%),
+    var(--surface);
+  box-shadow: 0 10px 40px -12px var(--glow-1);
+}
+
 @keyframes rise {
   from {
     opacity: 0;

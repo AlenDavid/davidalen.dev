@@ -248,7 +248,7 @@ function About() {
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
         </div>
-        <div className="rounded-2xl bg-accent-soft p-6">
+        <div className="glow-card self-start rounded-2xl border border-line p-6">
           <h3 className="font-display text-lg font-semibold">
             What I'm good at
           </h3>
@@ -283,7 +283,7 @@ function Experience() {
             />
             <details
               open={i < 4}
-              className="group rounded-2xl border border-line bg-surface transition-colors open:border-accent/40"
+              className={`group rounded-2xl border border-line ${i === 0 ? "glow-card" : "bg-surface"}`}
             >
               <summary className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl p-5 sm:p-6">
                 <div>
