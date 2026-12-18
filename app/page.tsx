@@ -283,7 +283,7 @@ function Experience() {
             />
             <details
               open={i < 4}
-              className={`group rounded-2xl border border-line ${i === 0 ? "glow-card" : "bg-surface"}`}
+              className="glow-card group rounded-2xl border border-line"
             >
               <summary className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl p-5 sm:p-6">
                 <div>
