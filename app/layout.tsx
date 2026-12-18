@@ -4,7 +4,12 @@ import { profile } from "@/content/profile";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Mono only styles small eyebrow labels below the fold; preloading it competes with the hero fonts.
+const mono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  preload: false,
+});
 const display = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],

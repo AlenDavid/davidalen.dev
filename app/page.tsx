@@ -33,9 +33,32 @@ const socials = [
   { href: profile.links.email, label: "Email", icon: Mail },
 ];
 
+// Structured data so search engines and AI agents can read the profile without scraping the layout.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.url,
+  image: `${profile.url}/opengraph-image`,
+  jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: profile.company },
+  address: { "@type": "PostalAddress", addressCountry: "BR" },
+  knowsLanguage: profile.languages,
+  knowsAbout: skills.flatMap((s) => s.items),
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON built from our own content file
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
