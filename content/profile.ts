@@ -6,7 +6,7 @@ export const profile = {
   company: "Neon",
   location: "Brazil",
   tagline:
-    "I build systems that decide fast and sell more: credit eligibility in under 50 ms at 10M+ operations an hour, and re-engagement that lifted sales 20%. Mostly Go, on Kubernetes, with a soft spot for mentoring.",
+    "I build systems that decide fast and sell more: credit eligibility in under 50 ms (measured) at 10M+ operations an hour, and re-engagement with analysis showing a 20% sales lift. Mostly Go, on Kubernetes, with a soft spot for mentoring.",
   url: "https://davidalen.dev",
   links: {
     email: "mailto:davidalen51@gmail.com",
@@ -20,23 +20,26 @@ export const profile = {
 export const highlights = [
   {
     value: "+20%",
-    label: "sales lift from re-engaging abandoned leads",
+    label: "sales lift shown by analysis of re-engaged abandoned leads",
   },
   {
     value: "<50 ms",
-    label: "credit decisions, at 10M+ audited ops per hour",
+    label: "measured credit-decision time, at 10M+ audited ops per hour",
   },
   {
     value: "750 → 0",
     label:
       "vulnerabilities across 27 services, closed in one day with 50+ AI agents",
   },
-  { value: "−75%", label: "latency after moving Lambdas to EKS in Brazil" },
+  {
+    value: "−75%",
+    label: "measured latency after moving Lambdas to EKS in Brazil",
+  },
 ];
 
 export const about = [
   "I'm a hands-on engineer who has worked across leadership, architecture, infrastructure, training and product roadmaps. I like designing highly available systems, and I like it even more when the team around them is learning and having a good time.",
-  "Right now I'm at Neon's lending unit, where I built a lead-processing engine that decides credit eligibility in under 50 ms across 10M+ audited operations per hour, and a WhatsApp and push re-engagement flow that brings back leads who abandoned the journey — lifting sales by 20%.",
+  "Right now I'm at Neon's lending unit, where I built a lead-processing engine that decides credit eligibility in under 50 ms (measured) across 10M+ audited operations per hour, and a WhatsApp and push re-engagement flow that brings back leads who abandoned the journey, with analysis showing a 20% sales lift.",
   "I try to build places where people feel free to talk, collaborate and ask the “dumb” questions. I give talks inside the companies I work with and at regional meetups, and I run free online mentoring sessions for anyone who wants them.",
 ];
 
@@ -90,11 +93,11 @@ export const experience: Job[] = [
     summary:
       "Lending business unit. Building ways for workers to access credit through many channels, whether or not they hold a Neon account.",
     points: [
-      "Built a lead-processing engine that decides credit eligibility in under 50 ms, handling 10M+ audited operations per hour.",
-      "Delivered WhatsApp and push re-engagement for leads who abandoned the journey at any step, driven by the last events they generated — a 20% lift in sales.",
+      "Built a lead-processing engine that decides credit eligibility in under 50 ms (measured), handling 10M+ audited operations per hour.",
+      "Delivered WhatsApp and push re-engagement for leads who abandoned the journey at any step, driven by the last events they generated; analysis showed a 20% sales lift.",
       "Closed 750+ security vulnerabilities across 27 services in a single day by orchestrating 50+ AI agents.",
       "Built a dynamic rate-limiting system so external partners get a smoother, fairer experience.",
-      "Supported the migration from AWS Lambdas in the US to EKS in Brazil, reducing latency by 75%.",
+      "Supported the migration from AWS Lambdas in the US to EKS in Brazil, cutting measured latency by 75%.",
       "Pushing service availability to 99.9% and response times down.",
       "Created a shared knowledge base for AI-assisted development across teams.",
     ],
