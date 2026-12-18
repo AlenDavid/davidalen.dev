@@ -384,7 +384,7 @@ function Skills() {
         {skills.map((s) => (
           <div
             key={s.group}
-            className="rounded-2xl border border-line bg-surface p-6"
+            className="glow-card rounded-2xl border border-line p-6"
           >
             <h3 className="font-display text-lg font-semibold">{s.group}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -411,7 +411,7 @@ function Contact() {
       aria-labelledby="contact-title"
       className="py-16 sm:py-20"
     >
-      <div className="relative overflow-hidden rounded-[2rem] bg-accent-ink px-6 py-14 text-center text-white sm:px-12 dark:bg-accent-soft dark:text-fg">
+      <div className="cta-gradient relative overflow-hidden rounded-[2rem] px-6 py-14 text-center text-white sm:px-12 dark:text-fg">
         <h2
           id="contact-title"
           className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl"

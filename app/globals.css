@@ -113,6 +113,33 @@ details > summary::-webkit-details-marker {
   box-shadow: 0 10px 40px -12px var(--glow-1);
 }
 
+/* Contact banner: keeps the dark accent base (white text stays AA) and adds warm light from the corners. */
+.cta-gradient {
+  background:
+    radial-gradient(40rem 22rem at 0% 0%, rgb(240 96 63 / 0.9), transparent 60%),
+    radial-gradient(
+      34rem 20rem at 100% 100%,
+      rgb(190 24 93 / 0.55),
+      transparent 65%
+    ),
+    radial-gradient(
+      28rem 16rem at 100% 0%,
+      rgb(217 119 6 / 0.5),
+      transparent 65%
+    ),
+    var(--accent-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cta-gradient {
+    background:
+      radial-gradient(40rem 22rem at 0% 0%, var(--glow-1), transparent 65%),
+      radial-gradient(34rem 20rem at 100% 100%, var(--glow-3), transparent 65%),
+      radial-gradient(28rem 16rem at 100% 0%, var(--glow-2), transparent 65%),
+      var(--accent-soft);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
