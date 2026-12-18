@@ -47,7 +47,7 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: profile.company },
   address: { "@type": "PostalAddress", addressCountry: "BR" },
   knowsLanguage: profile.languages,
-  knowsAbout: skills.flatMap((s) => s.items),
+  knowsAbout: skills.flatMap((s) => s.items.map((i) => i.name)),
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   sameAs: [profile.links.github, profile.links.linkedin],
 };
@@ -380,20 +380,26 @@ function Skills() {
       <h3 className="mt-14 mb-6 font-display text-2xl font-bold tracking-tight">
         The full kit
       </h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <p className="-mt-2 mb-6 text-muted">
+        Self-assessed, on a scale of 1 to 10.
+      </p>
+      <div className="grid gap-4 md:grid-cols-3">
         {skills.map((s) => (
           <div
             key={s.group}
-            className="glow-card rounded-2xl border border-line p-6"
+            className={`glow-card rounded-2xl border border-line p-6 ${s.wide ? "md:col-span-3" : ""}`}
           >
             <h3 className="font-display text-lg font-semibold">{s.group}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul
+              className={`mt-4 grid gap-x-10 gap-y-3 ${s.wide ? "md:grid-cols-2" : ""}`}
+            >
               {s.items.map((it) => (
                 <li
-                  key={it}
-                  className="rounded-full border border-line px-3 py-1 text-sm transition-colors hover:border-accent hover:bg-accent-soft"
+                  key={it.name}
+                  className="grid grid-cols-[1fr_auto] items-center gap-4"
                 >
-                  {it}
+                  <span className="text-sm">{it.name}</span>
+                  <SkillMeter level={it.level} />
                 </li>
               ))}
             </ul>
@@ -401,6 +407,26 @@ function Skills() {
         ))}
       </div>
     </Section>
+  );
+}
+
+function SkillMeter({ level }: { level: number }) {
+  return (
+    <span className="flex items-center gap-2">
+      <span aria-hidden="true" className="flex gap-0.5">
+        {Array.from({ length: 10 }, (_, n) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: fixed ten-segment meter, never reordered
+            key={n}
+            className={`h-2.5 w-1.5 rounded-full ${n < level ? "bg-accent" : "bg-line"}`}
+          />
+        ))}
+      </span>
+      <span className="w-5 text-right font-mono text-xs text-muted">
+        {level}
+        <span className="sr-only"> out of 10</span>
+      </span>
+    </span>
   );
 }
 
