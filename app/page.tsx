@@ -337,7 +337,7 @@ function Experience() {
         ))}
       </ol>
       <p className="mt-10 rounded-2xl border border-dashed border-line p-5 text-muted">
-        🎓 <span className="font-medium text-fg">{education.degree}</span> —{" "}
+        <span className="font-medium text-fg">{education.degree}</span> —{" "}
         {education.school}, {education.period}
       </p>
     </Section>
@@ -373,9 +373,8 @@ function Skills() {
         ))}
       </div>
       <p className="mt-6 rounded-2xl border border-dashed border-line p-5 text-muted">
-        🔮 <span className="font-medium text-fg">Next up:</span>{" "}
-        {toolOutlook.next}.{" "}
-        <span className="font-medium text-fg">Taking a break from:</span>{" "}
+        <span className="font-medium text-fg">Next up:</span> {toolOutlook.next}
+        . <span className="font-medium text-fg">Taking a break from:</span>{" "}
         {toolOutlook.breakFrom} 😅
       </p>
       <h3 className="mt-14 mb-6 font-display text-2xl font-bold tracking-tight">
