@@ -39,7 +39,7 @@ export const highlights = [
 
 export const about = [
   "I'm a hands-on engineer who has worked across leadership, architecture, infrastructure, training and product roadmaps. I like designing highly available systems, and I like it even more when the team around them is learning and having a good time.",
-  "Right now I'm at Neon's lending unit, where I built a lead-processing engine that decides credit eligibility in under 50 ms (measured) across 300k+ audited operations a day, and a WhatsApp and push re-engagement flow that brings back leads who abandoned the journey, with analysis showing a 20% sales lift.",
+  "Right now I'm at Neon's lending unit, where I built a lead-processing engine that decides credit eligibility within 50 ms for 99.99% of requests (measured against its SLO) across 300k+ audited operations a day, and a WhatsApp and push re-engagement flow that brings back leads who abandoned the journey, with analysis showing a 20% sales lift.",
   "I try to build places where people feel free to talk, collaborate and ask the “dumb” questions. I give talks inside the companies I work with and at regional meetups, and I run free online mentoring sessions for anyone who wants them.",
 ];
 
@@ -93,7 +93,7 @@ export const experience: Job[] = [
     summary:
       "Lending business unit. Building ways for workers to access credit through many channels, whether or not they hold a Neon account.",
     points: [
-      "Built a lead-processing engine that decides credit eligibility in under 50 ms (measured), handling 300k+ audited operations a day.",
+      "Built a lead-processing engine that decides credit eligibility within 50 ms on a measured 99.99% SLO, handling 300k+ audited operations a day.",
       "Delivered WhatsApp and push re-engagement for leads who abandoned the journey at any step, driven by the last events they generated; analysis showed a 20% sales lift.",
       "Closed 750+ security vulnerabilities across 27 services in a single day by orchestrating 50+ AI agents.",
       "Built a dynamic rate-limiting system so external partners get a smoother, fairer experience.",
