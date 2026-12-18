@@ -11,6 +11,10 @@
   /* Darker accent for text and filled buttons: keeps WCAG AA contrast on both backgrounds. */
   --accent-ink: #b5371b;
   --accent-soft: #fde6df;
+  /* Gradient glows: avatar orange, warm amber, and a pink to keep it from reading as all-orange. */
+  --glow-1: rgb(224 74 43 / 0.3);
+  --glow-2: rgb(245 158 11 / 0.28);
+  --glow-3: rgb(236 72 153 / 0.2);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,6 +27,9 @@
     --accent: #f0603f;
     --accent-ink: #ff8a6e;
     --accent-soft: #3a1f17;
+    --glow-1: rgb(240 96 63 / 0.26);
+    --glow-2: rgb(245 158 11 / 0.14);
+    --glow-3: rgb(236 72 153 / 0.18);
   }
 }
 
@@ -62,6 +69,19 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* Pinned to the viewport via a pseudo-element: background-attachment: fixed is ignored on iOS. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55rem 35rem at 0% 0%, var(--glow-1), transparent 65%),
+    radial-gradient(45rem 35rem at 100% 15%, var(--glow-2), transparent 65%),
+    radial-gradient(60rem 40rem at 60% 110%, var(--glow-3), transparent 65%);
 }
 
 ::selection {

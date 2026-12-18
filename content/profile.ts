@@ -89,7 +89,7 @@ export const experience: Job[] = [
   },
   {
     company: "e-Core",
-    role: "Principal Software Engineer",
+    role: "Staff Software Engineer",
     period: "Apr 2025 — May 2026",
     location: "São Paulo, Brazil",
     summary:

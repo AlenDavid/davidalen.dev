@@ -258,7 +258,7 @@ function Experience() {
               }`}
             />
             <details
-              open={i < 2}
+              open={i < 4}
               className="group rounded-2xl border border-line bg-surface transition-colors open:border-accent/40"
             >
               <summary className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl p-5 sm:p-6">
